@@ -1,0 +1,30 @@
+[project]
+name = "new-client-onboarding"
+version = "0.1.0"
+description = "Client onboarding web app with PDF generation and Adobe Sign integration"
+requires-python = ">=3.11"
+
+[tool.black]
+line-length = 100
+target-version = ['py311']
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+    | __pycache__
+    | \.venv
+    | build
+    | dist
+)
+'''
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+exclude = [".git", "__pycache__", ".venv", "build", "dist"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+pythonpath = ["src"]
+addopts = "-v --tb=short"
+testpaths = ["tests"]

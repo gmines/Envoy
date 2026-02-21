@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}PDF Viewer - {{ submission.client_email }}{% endblock %}
+{% block content %}
+<h1>PDF: Onboarding #{{ submission.pk }}</h1>
+<iframe
+    src="{% url 'onboarding:pdf_view' submission.pk %}"
+    width="100%"
+    height="800"
+    style="border: 1px solid #ccc;"
+    title="PDF Viewer"
+></iframe>
+<p>
+    <a href="{% url 'onboarding:pdf_download' submission.pk %}">Download PDF</a>
+    |
+    <a href="{% url 'onboarding:submissions' %}">Back to submissions</a>
+</p>
+{% endblock %}

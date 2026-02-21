@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}My Submissions - Client Onboarding{% endblock %}
+{% block content %}
+<h1>My Submissions</h1>
+<ul>
+    {% for s in submissions %}
+    <li>
+        {{ s.client_email }} – {{ s.status }} ({{ s.created_at|date:"Y-m-d H:i" }})
+        {% if s.pdf_path %}
+        <a href="{% url 'onboarding:pdf_viewer' s.pk %}">View PDF</a>
+        <a href="{% url 'onboarding:pdf_download' s.pk %}">Download</a>
+        {% endif %}
+    </li>
+    {% empty %}
+    <li>No submissions yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

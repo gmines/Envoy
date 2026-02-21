@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Client Onboarding{% endblock %}
+
+{% block content %}
+<h1>Client Onboarding</h1>
+<p>Welcome{% if user.is_authenticated %}, {{ user.display_name|default:user.email }}{% endif %}.</p>
+<p>
+    <a href="{% url 'onboarding:form' %}" class="btn">Start New Onboarding</a>
+    <a href="{% url 'onboarding:submissions' %}" class="btn btn-secondary">View Submissions</a>
+</p>
+{% endblock %}
